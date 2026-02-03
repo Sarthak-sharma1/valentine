@@ -1,0 +1,343 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Request</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+        height: 100vh;
+        overflow: hidden;
+        color: #8b004f;
+    }
+
+    h1 {
+        margin-top: 60px;
+        font-size: 42px;
+        color: #c2185b;
+    }
+
+    p {
+        font-size: 20px;
+        color: #9c276a;
+    }
+
+    h2 {
+        color: #ad1457;
+    }
+
+    .btn {
+        padding: 15px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 20px;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background: #ff4d6d;
+        color: white;
+        box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+    }
+
+    #noBtn {
+        background: #6d6875;
+        color: white;
+        position: absolute;
+    }
+
+    .hearts {
+        position: absolute;
+        font-size: 24px;
+        animation: float 4s linear infinite;
+    }
+
+    .gallery img {
+        width: 180px;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 15px;
+        margin: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    @keyframes float {
+        0% {transform: translateY(100vh);}
+        100% {transform: translateY(-10vh);}
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Hey Beautiful ❤️</h1>
+<p>You are my favorite notification 💌</p>
+<p>Initializing Valentine Request...</p>
+
+<h2>Will you be my Valentine?</h2>
+
+<button class="btn" id="yesBtn" onclick="showLove()">YES 💖</button>
+<button class="btn" id="noBtn" onmouseover="moveNo()">NO 🙈</button>
+<audio id="loveSong" src="song.mp3" preload="auto"></audio>
+
+<script>
+let messages = [
+    "Are you serious? 😳",
+    "Think Again 🤨",
+    "Wrong Choice 😜",
+    "System Error ❌",
+    "Try YES Instead 😏",
+    "Nice Try 😂",
+    "You Missed the Right Button 😉"
+];
+
+function showLove() {
+
+    // PLAY MUSIC FIRST
+     let song = document.getElementById("loveSong");
+    song.currentTime = 0;
+    song.play().catch(() => {});
+
+    // THEN CHANGE CONTENT
+    document.body.innerHTML = `
+        <h1 style="color:#c2185b;">Yayyy!!! 💕</h1>
+        <p>You are cute 😍</p>
+        <p>You are my favourite color in this world 🎨💗</p>
+        <p style="font-weight:bold;">10 vich 10 tu kudi tu patola ✨</p>
+
+        <div class="gallery">
+            <img src="./pic1.jpeg">
+            <img src="./pic2.jpeg">
+        </div>
+
+        <p>Mission Love Successful ✅</p>
+        <p>You just made my day!</p>
+    `;
+
+    startHearts();
+}
+
+
+function moveNo() {
+    let btn = document.getElementById("noBtn");
+
+    let randomMsg = messages[Math.floor(Math.random() * messages.length)];
+    btn.innerText = randomMsg;
+
+    let x = Math.random() * (window.innerWidth - 150);
+    let y = Math.random() * (window.innerHeight - 100);
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+function startHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "hearts";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+    }, 300);
+}
+</script>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+
+<style>
+body{
+ margin:0;
+ font-family:Arial;
+ background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+ height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ color:#8b004f;
+ overflow:hidden;
+}
+
+/* MAIN APP */
+#app{
+ width:100%;
+}
+
+/* BOX STYLE */
+.box{
+ background:rgba(255,255,255,0.30);
+ backdrop-filter:blur(8px);
+ padding:40px 50px;
+ border-radius:30px;
+ display:inline-block;
+ box-shadow:0 10px 35px rgba(0,0,0,0.15);
+ max-width:420px;
+ width:85%;
+}
+
+h1{margin-top:0;color:#c2185b;font-size:36px;}
+h2{color:#ad1457;}
+
+.smallNote{
+ font-size:14px;
+ opacity:0.8;
+ margin-top:10px;
+}
+
+/* BUTTONS */
+.btn{
+ padding:14px 28px;
+ border:none;
+ border-radius:30px;
+ font-size:18px;
+ cursor:pointer;
+ margin:15px;
+ transition:.3s;
+}
+
+.yes{background:#ff4d6d;color:white;}
+.yes:hover{transform:scale(1.1);box-shadow:0 0 20px #ff4d6d;}
+.no{background:#6d6875;color:white;}
+
+/* FINAL PAGE */
+.gallery img{
+ width:170px;
+ height:210px;
+ object-fit:cover;
+ border-radius:15px;
+ margin:10px;
+ box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+.hearts{
+ position:absolute;
+ font-size:24px;
+ animation:float 7s linear infinite;
+}
+
+@keyframes float{
+ 0%{transform:translateY(100vh);}
+ 100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="loveSong" src="song.mp3"></audio>
+<div id="app"></div>
+
+<script>
+/* ---------- SCREEN 1 ---------- */
+function screen1(){
+ document.getElementById("app").innerHTML=`
+  <div class="box">
+   <h1>Hey Kalpana 💗</h1>
+   <p>Someone special has a message for you…</p>
+   <p class="smallNote">*Press Continue only if your heart is ready 😉</p>
+   <button class="btn yes" onclick="screen2()">Continue ✨</button>
+  </div>
+ `;
+}
+
+/* ---------- SCREEN 2 ---------- */
+let msgs=["Think Again 😜","Nice Try 😂","Wrong Button 😉"];
+
+function screen2(){
+ document.getElementById("app").innerHTML=`
+  <div class="box">
+   <h2>Will you be my Valentine? 🌸</h2>
+   <button class="btn yes" onclick="screen3()">YES 💖</button>
+   <button class="btn no" id="noBtn" onmouseover="moveNo()">NO 🙈</button>
+  </div>
+ `;
+}
+
+function moveNo(){
+ let b=document.getElementById("noBtn");
+ b.innerText=msgs[Math.floor(Math.random()*msgs.length)];
+ b.style.position="absolute";
+ b.style.left=Math.random()*300+"px";
+ b.style.top=Math.random()*200+"px";
+}
+
+/* ---------- SCREEN 3 ---------- */
+function screen3(){
+
+ let song=document.getElementById("loveSong");
+ song.play().catch(()=>{});
+
+ document.getElementById("app").innerHTML=`
+  <h1 id="type"></h1>
+  <p>You are cute 😍</p>
+  <p style="font-weight:bold;">10 vich 10 tu kudi tu patola ✨</p>
+
+  <p style="
+   background:#ffd6e7;
+   display:inline-block;
+   padding:10px 20px;
+   border-radius:20px;
+   font-weight:bold;
+   color:#c2185b;">
+   aapke charno maine mera koti koti pranam 🙏
+  </p>
+
+  <div class="gallery">
+   <img src="pic1.jpeg">
+   <img src="pic2.jpeg">
+  </div>
+
+  <p>Mission Love Successful ✅</p>
+  <p>You just made my day!</p>
+ `;
+
+ typeWriter();
+ hearts();
+}
+
+/* ---------- EFFECTS ---------- */
+function typeWriter(){
+ let t="Yayyy!!! 💕";let i=0;
+ function write(){
+  if(i<t.length){
+   document.getElementById("type").innerHTML+=t[i++];
+   setTimeout(write,80);
+  }
+ }
+ write();
+}
+
+function hearts(){
+ setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="hearts";
+  h.innerHTML=["💖","✨","🌸","💗","🎉"][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+ },700);
+}
+
+/* START */
+screen1();
+</script>
+
+</body>
+</html>
+
+
+
+
